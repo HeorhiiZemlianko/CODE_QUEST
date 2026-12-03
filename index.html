@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="C++ CODE QUEST — интерактивная игровая образовательная платформа для изучения основ C++17: уровни сложности, 9 типов заданий, разбор ошибок, достижения и шпаргалка.">
+  <meta name="theme-color" content="#0b1120">
+  <title>C++ CODE QUEST — Интерактивная игровая платформа по C++</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+  <!-- Верхняя навигация -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" data-nav="home" aria-label="C++ CODE QUEST — на главную">
+        <span class="brand-badge" aria-hidden="true">C++</span>
+        <span class="brand-text">
+          <strong>CODE QUEST</strong>
+          <small>Игровое обучение</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Открыть меню навигации"
+      >
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span>Меню</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#home" data-nav="home" class="nav-link" aria-current="page">Главная</a></li>
+          <li><a href="#map" data-nav="map" class="nav-link">Карта обучения</a></li>
+          <li><a href="#practice" data-nav="practice" class="nav-link">Тренировка</a></li>
+          <li>
+            <a href="#mistakes" data-nav="mistakes" class="nav-link">
+              Мои ошибки
+              <span id="nav-mistakes-badge" class="nav-badge" hidden>0</span>
+            </a>
+          </li>
+          <li><a href="#achievements" data-nav="achievements" class="nav-link">Достижения</a></li>
+          <li><a href="#reference" data-nav="reference" class="nav-link">Шпаргалка C++</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-hud" aria-label="Текущий прогресс игрока">
+        <div class="hud-pill" title="Уровень игрока">
+          <span class="hud-label">Ур.</span>
+          <strong id="hud-level">1</strong>
+        </div>
+        <div class="hud-pill hud-xp" title="Очки опыта">
+          <span class="hud-icon" aria-hidden="true">⚡</span>
+          <strong id="hud-xp">0 XP</strong>
+        </div>
+        <div class="hud-pill hud-streak" title="Текущая серия правильных ответов">
+          <span class="hud-icon" aria-hidden="true">🔥</span>
+          <strong id="hud-streak">0</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <!-- =========================================================
+         ЭКРАН 1: ГЛАВНАЯ СТРАНИЦА
+         ========================================================= -->
+    <section id="view-home" class="view-section" aria-labelledby="home-heading">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">Интерактивная игра · Стандарт C++17</span>
+            <h1 id="home-heading" tabindex="-1">C++ CODE QUEST</h1>
+            <p class="hero-lead">
+              Добро пожаловать в квест по программированию! Преврати изучение основ C++ в увлекательное приключение: проходи уровни, анализируй живой код, находи баги, собирай XP и открывай достижения.
+            </p>
+            <div class="hero-goal">
+              <strong>Игровая цель:</strong> пройди 13 сюжетных уровней от новичка до мастера C++, освой все 8 базовых тем и победи финальное комплексное испытание.
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" id="btn-start-learning" class="btn btn-primary btn-lg">
+                <span>Начать обучение</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" id="btn-continue-game" class="btn btn-secondary btn-lg">
+                <span>Продолжить игру</span>
+              </button>
+              <button type="button" class="btn btn-ghost" data-go="reference">
+                <span>Шпаргалка C++</span>
+              </button>
+            </div>
+            <p id="continue-hint" class="continue-hint"></p>
+          </div>
+
+          <div class="hero-visual">
+            <img src="assets/images/hero-quest.svg" alt="Иллюстрация окна кода C++ и панели опыта" width="420" height="320">
+          </div>
+        </div>
+
+        <!-- Статистика ученика -->
+        <section class="stats-section" aria-labelledby="stats-heading">
+          <div class="section-header">
+            <h2 id="stats-heading">Твой прогресс в игре</h2>
+            <p>Все достижения, опыт и ошибки автоматически сохраняются в этом браузере.</p>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card stat-card--rank">
+              <div class="stat-label">Уровень знаний</div>
+              <div class="stat-value" id="home-rank-title">Уровень 1 · Стажёр</div>
+              <div class="stat-sub" id="home-rank-next">До следующего уровня: 100 XP</div>
+              <progress id="home-rank-progress" class="xp-progress" value="0" max="100" aria-label="Прогресс до следующего ранга"></progress>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-label">Набрано опыта</div>
+              <div class="stat-value stat-value--accent" id="home-xp">0 XP</div>
+              <div class="stat-sub" id="home-streak-best">Лучшая серия: 0 подряд</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-label">Пройдено уровней</div>
+              <div class="stat-value" id="home-levels-done">0 / 13</div>
+              <div class="stat-sub" id="home-tier-status">Текущий этап: Новичок</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-label">Достижения</div>
+              <div class="stat-value" id="home-achievements-done">0 / 12</div>
+              <div class="stat-sub">
+                <a href="#achievements" data-nav="achievements" class="inline-link">Смотреть награды →</a>
+              </div>
+            </article>
+
+            <article class="stat-card stat-card--mastery">
+              <div class="progress-ring-wrapper">
+                <progress id="home-mastery-ring" class="progress-ring" value="0" max="100" aria-label="Общий процент освоения материала"></progress>
+                <div class="progress-ring-content" aria-hidden="true">
+                  <strong id="home-mastery-pct">0%</strong>
+                  <span>освоено</span>
+                </div>
+              </div>
+              <div class="mastery-meta">
+                <div class="stat-label">Освоение C++</div>
+                <div class="stat-sub" id="home-questions-solved">Решено задач: 0</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Визуализация пути обучения -->
+        <section class="roadmap-section" aria-labelledby="roadmap-heading">
+          <div class="section-header section-header--row">
+            <div>
+              <h2 id="roadmap-heading">Путь обучения</h2>
+              <p>Последовательное развитие от первых переменных до комплексных программ на C++17.</p>
+            </div>
+            <button type="button" class="btn btn-outline" data-go="map">Открыть карту уровней</button>
+          </div>
+          <div id="home-roadmap" class="roadmap-track"></div>
+        </section>
+
+        <!-- Быстрый доступ ко всем режимам -->
+        <section class="modes-section" aria-labelledby="modes-heading">
+          <h2 id="modes-heading" class="visually-hidden">Режимы платформы</h2>
+          <div class="modes-grid">
+            <article class="mode-card">
+              <span class="mode-icon" aria-hidden="true">🗺️</span>
+              <h3>Карта обучения</h3>
+              <p>13 сюжетных уровней в 3 этапах сложности: Новичок, Программист и Мастер C++.</p>
+              <footer>
+                <button type="button" class="btn btn-secondary" data-go="map">Перейти к карте</button>
+              </footer>
+            </article>
+            <article class="mode-card">
+              <span class="mode-icon" aria-hidden="true">🎯</span>
+              <h3>Тренировочный режим</h3>
+              <p>Выбирай любую из 8 тем и отрабатывай задания со случайной генерацией последовательности.</p>
+              <footer>
+                <button type="button" class="btn btn-secondary" data-go="practice">Выбрать тему</button>
+              </footer>
+            </article>
+            <article class="mode-card">
+              <span class="mode-icon" aria-hidden="true">🛠️</span>
+              <h3>Мои ошибки</h3>
+              <p>Разбор трудных заданий с подробным объяснением и возможностью решить задачу заново.</p>
+              <footer>
+                <button type="button" class="btn btn-secondary" data-go="mistakes">Повторить ошибки</button>
+              </footer>
+            </article>
+            <article class="mode-card">
+              <span class="mode-icon" aria-hidden="true">📘</span>
+              <h3>Шпаргалка C++</h3>
+              <p>Краткий справочник по типам, циклам, массивам, векторам и спискам с типичными ошибками.</p>
+              <footer>
+                <button type="button" class="btn btn-secondary" data-go="reference">Открыть справочник</button>
+              </footer>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ЭКРАН 2: КАРТА ОБУЧЕНИЯ
+         ========================================================= -->
+    <section id="view-map" class="view-section" aria-labelledby="map-heading" hidden>
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Основная кампания</span>
+            <h1 id="map-heading" tabindex="-1">Карта обучения C++</h1>
+            <p class="page-lead">
+              Проходи уровни последовательно (от 70% правильных ответов) и набирай XP, чтобы открывать следующие этапы.
+            </p>
+          </div>
+          <div class="tier-pills" role="group" aria-label="Фильтр по сложности">
+            <button type="button" class="pill-btn is-active" data-map-filter="all">Все этапы</button>
+            <button type="button" class="pill-btn" data-map-filter="beginner">1. Новичок</button>
+            <button type="button" class="pill-btn" data-map-filter="programmer">2. Программист</button>
+            <button type="button" class="pill-btn" data-map-filter="master">3. Мастер C++</button>
+          </div>
+        </div>
+
+        <div id="campaign-map-container" class="campaign-map"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ЭКРАН 3: ТРЕНИРОВОЧНЫЙ РЕЖИМ
+         ========================================================= -->
+    <section id="view-practice" class="view-section" aria-labelledby="practice-heading" hidden>
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Свободная практика</span>
+            <h1 id="practice-heading" tabindex="-1">Тренировочный режим</h1>
+            <p class="page-lead">
+              Выбери тему и уровень сложности — система соберёт случайную подборку заданий для тренировки без ограничений кампании.
+            </p>
+          </div>
+
+          <div class="practice-controls">
+            <label class="control-field">
+              <span>Сложность:</span>
+              <select id="practice-difficulty">
+                <option value="all">Смешанная (все уровни)</option>
+                <option value="beginner">Новичок</option>
+                <option value="programmer">Программист</option>
+                <option value="master">Мастер C++</option>
+              </select>
+            </label>
+            <label class="control-field">
+              <span>Заданий:</span>
+              <select id="practice-count">
+                <option value="5">5 заданий</option>
+                <option value="10">10 заданий</option>
+                <option value="all">Все доступные</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="practice-topics-grid" class="practice-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ЭКРАН 4: МОИ ОШИБКИ
+         ========================================================= -->
+    <section id="view-mistakes" class="view-section" aria-labelledby="mistakes-heading" hidden>
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Работа над ошибками</span>
+            <h1 id="mistakes-heading" tabindex="-1">Мои ошибки</h1>
+            <p class="page-lead">
+              Каждая ошибка — шаг к пониманию C++. Разбери объяснение и реши задачу снова, чтобы отметить её как освоенную.
+            </p>
+          </div>
+
+          <div class="mistakes-toolbar">
+            <div class="tier-pills" role="group" aria-label="Фильтр ошибок">
+              <button type="button" class="pill-btn is-active" data-mistakes-filter="active">Требуют повторения</button>
+              <button type="button" class="pill-btn" data-mistakes-filter="resolved">Освоенные</button>
+              <button type="button" class="pill-btn" data-mistakes-filter="all">Все</button>
+            </div>
+            <button type="button" id="btn-retry-all-mistakes" class="btn btn-primary" hidden>
+              Повторить все активные
+            </button>
+          </div>
+        </div>
+
+        <div id="mistakes-summary" class="mistakes-summary"></div>
+        <div id="mistakes-list" class="mistakes-list"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ЭКРАН 5: ДОСТИЖЕНИЯ
+         ========================================================= -->
+    <section id="view-achievements" class="view-section" aria-labelledby="achievements-heading" hidden>
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Игровые награды</span>
+            <h1 id="achievements-heading" tabindex="-1">Достижения</h1>
+            <p class="page-lead">
+              Выполняй задания, держи серию без ошибок, повторяй сложные темы и собери всю коллекцию наград.
+            </p>
+          </div>
+          <div class="ach-summary-badge">
+            <span id="achievements-counter">Открыто: 0 из 12</span>
+          </div>
+        </div>
+
+        <div id="achievements-grid" class="achievements-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ЭКРАН 6: ШПАРГАЛКА C++
+         ========================================================= -->
+    <section id="view-reference" class="view-section" aria-labelledby="reference-heading" hidden>
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Интерактивный справочник</span>
+            <h1 id="reference-heading" tabindex="-1">Шпаргалка C++17</h1>
+            <p class="page-lead">
+              Краткие правила, синтаксис, рабочие примеры и главные ловушки новичков по всем ключевым темам.
+            </p>
+          </div>
+          <label class="search-field">
+            <span class="visually-hidden">Поиск по шпаргалке</span>
+            <input type="search" id="reference-search" placeholder="Поиск (например: vector, цикл, ==, cout)...">
+          </label>
+        </div>
+
+        <div id="reference-nav" class="reference-pills" aria-label="Темы шпаргалки"></div>
+        <div id="reference-list" class="reference-list"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ЭКРАН 7: ИГРОВАЯ АРЕНА
+         ========================================================= -->
+    <section id="view-play" class="view-section" aria-labelledby="play-session-title" hidden>
+      <div class="container container--narrow">
+        <div class="play-topbar">
+          <div class="play-topbar-left">
+            <button type="button" id="btn-exit-play" class="btn btn-ghost btn-sm">← Назад</button>
+            <div>
+              <span id="play-mode-badge" class="badge badge-cyan">Уровень 1</span>
+              <h1 id="play-session-title" class="play-title" tabindex="-1">Знакомство с данными</h1>
+            </div>
+          </div>
+
+          <div class="play-topbar-right">
+            <button type="button" id="btn-open-quick-ref" class="btn btn-outline btn-sm">
+              📘 Шпаргалка
+            </button>
+            <div class="play-xp-chip" id="play-session-xp">+0 XP</div>
+          </div>
+        </div>
+
+        <div class="play-progress-row">
+          <progress id="play-progress-bar" class="xp-progress" value="0" max="10" aria-label="Прогресс задания"></progress>
+          <span id="play-progress-label" class="play-progress-label">Задание 1 из 10</span>
+        </div>
+
+        <!-- Карточка активного задания -->
+        <article id="play-question-card" class="question-card" aria-live="off">
+          <header class="question-meta">
+            <span id="q-type-badge" class="badge badge-indigo">Выбор ответа</span>
+            <span id="q-topic-badge" class="badge badge-slate">Переменные</span>
+            <span id="q-diff-badge" class="badge badge-emerald">Новичок</span>
+          </header>
+
+          <h2 id="q-prompt" class="question-prompt"></h2>
+          <p id="q-subtitle" class="question-subtitle" hidden></p>
+
+          <!-- Интерактивная область задания -->
+          <div id="q-interactive-area" class="interactive-area"></div>
+
+          <!-- Панель подсказки (раскрывается по нажатию) -->
+          <div id="q-hint-box" class="hint-box" hidden>
+            <strong>💡 Подсказка:</strong>
+            <span id="q-hint-text"></span>
+          </div>
+
+          <!-- Панель кнопок действий -->
+          <footer class="question-actions">
+            <div class="question-actions-left">
+              <button type="button" id="btn-use-hint" class="btn btn-outline btn-sm">
+                💡 Подсказка <small>(-50% XP)</small>
+              </button>
+              <button type="button" id="btn-how-it-works" class="btn btn-ghost btn-sm">
+                ⚙️ Как это работает?
+              </button>
+            </div>
+            <div class="question-actions-right">
+              <button type="button" id="btn-submit-answer" class="btn btn-primary" disabled>
+                Проверить ответ
+              </button>
+              <button type="button" id="btn-next-question" class="btn btn-success" hidden>
+                Следующее задание →
+              </button>
+            </div>
+          </footer>
+
+          <!-- Панель обратной связи после ответа -->
+          <div id="q-feedback-box" class="feedback-box" role="status" aria-live="polite" hidden>
+            <div class="feedback-header">
+              <span id="fb-icon" class="fb-icon" aria-hidden="true"></span>
+              <div>
+                <h3 id="fb-title" class="fb-title"></h3>
+                <p id="fb-xp-info" class="fb-xp-info"></p>
+              </div>
+            </div>
+            <div id="fb-answer-compare" class="fb-compare" hidden></div>
+            <p id="fb-explanation" class="fb-explanation"></p>
+            <div id="fb-extra-actions" class="fb-extra-actions"></div>
+          </div>
+        </article>
+
+        <!-- Экран итогов уровня / тренировки -->
+        <section id="play-summary-card" class="summary-card" aria-labelledby="summary-title" hidden>
+          <div class="summary-stars" id="summary-stars" aria-label="Звёздный рейтинг"></div>
+          <span id="summary-status-badge" class="badge">Итоги</span>
+          <h2 id="summary-title">Уровень завершён!</h2>
+          <p id="summary-subtitle" class="summary-subtitle"></p>
+
+          <div class="summary-stats">
+            <div class="summary-stat">
+              <span>Правильных</span>
+              <strong id="sum-correct" class="text-success">0</strong>
+            </div>
+            <div class="summary-stat">
+              <span>Ошибок</span>
+              <strong id="sum-wrong" class="text-danger">0</strong>
+            </div>
+            <div class="summary-stat">
+              <span>Точность</span>
+              <strong id="sum-accuracy">0%</strong>
+            </div>
+            <div class="summary-stat">
+              <span>Получено XP</span>
+              <strong id="sum-xp" class="text-accent">+0 XP</strong>
+            </div>
+          </div>
+
+          <div id="summary-achievements-box" class="summary-block" hidden>
+            <h3>Открытые достижения</h3>
+            <div id="summary-achievements-list" class="summary-ach-list"></div>
+          </div>
+
+          <div id="summary-recommendations-box" class="summary-block">
+            <h3>Рекомендации по повторению</h3>
+            <p id="summary-recommendations-text"></p>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" id="btn-sum-next-level" class="btn btn-primary" hidden>Следующий уровень →</button>
+            <button type="button" id="btn-sum-retry" class="btn btn-secondary">Пройти ещё раз</button>
+            <button type="button" id="btn-sum-mistakes" class="btn btn-outline" hidden>Разобрать ошибки</button>
+            <button type="button" id="btn-sum-map" class="btn btn-ghost">К карте обучения</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <strong>C++ CODE QUEST</strong> · Статическая образовательная платформа (C++17) · Прогресс хранится локально в браузере.
+      </div>
+      <div class="footer-actions">
+        <button type="button" id="btn-open-reset" class="btn btn-danger-ghost btn-sm" command="show-modal" commandfor="reset-dialog">
+          Сбросить прогресс
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно сброса прогресса (нативный <dialog>) -->
+  <dialog id="reset-dialog" class="modal-dialog" aria-labelledby="reset-dialog-title" closedby="any">
+    <div class="dialog-body">
+      <h1 id="reset-dialog-title">Сбросить весь прогресс?</h1>
+      <p>
+        Это действие удалит набранные баллы XP, пройденные уровни, достижения, серию ответов и историю ошибок в этом браузере. Отменить сброс будет невозможно.
+      </p>
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Отмена</button>
+        <button type="submit" value="confirm" id="btn-confirm-reset" class="btn btn-danger">Да, сбросить всё</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Модальное окно «Как это работает?» -->
+  <dialog id="how-it-works-dialog" class="modal-dialog modal-dialog--wide" aria-labelledby="how-it-works-title" closedby="any">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <h1 id="how-it-works-title">Как это работает в C++17</h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="btn btn-ghost btn-sm" aria-label="Закрыть окно">✕</button>
+        </form>
+      </div>
+      <div id="how-it-works-content" class="how-content"></div>
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" value="close" class="btn btn-primary" autofocus>Понятно</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Модальное окно быстрой шпаргалки во время игры -->
+  <dialog id="quick-ref-dialog" class="modal-dialog modal-dialog--wide" aria-labelledby="quick-ref-title" closedby="any">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <h1 id="quick-ref-title">Быстрая шпаргалка C++17</h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="btn btn-ghost btn-sm" aria-label="Закрыть шпаргалку">✕</button>
+        </form>
+      </div>
+      <div id="quick-ref-content" class="quick-ref-content"></div>
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" value="close" class="btn btn-primary" autofocus>Вернуться к заданию</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Контейнер уведомлений о достижениях и событиях -->
+  <div id="toast-region" class="toast-region" role="region" aria-label="Уведомления" aria-live="polite"></div>
+
+  <script defer src="js/questions.js"></script>
+  <script defer src="js/reference.js"></script>
+  <script defer src="js/progress.js"></script>
+  <script defer src="js/achievements.js"></script>
+  <script defer src="js/feedback.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
