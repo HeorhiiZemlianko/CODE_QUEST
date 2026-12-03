@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" fill="none">
+  <defs>
+    <linearGradient id="cardGrad" x1="20" y1="20" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131c31"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="glowCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="glowEmerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient glow -->
+  <circle cx="95" cy="80" r="65" fill="#38bdf8" opacity="0.12"/>
+  <circle cx="330" cy="240" r="75" fill="#6366f1" opacity="0.14"/>
+
+  <!-- Main Code Window -->
+  <rect x="24" y="24" width="372" height="240" rx="18" fill="url(#cardGrad)" stroke="#334155" stroke-width="2"/>
+  <rect x="24" y="24" width="372" height="38" rx="18" fill="#1e293b"/>
+  <rect x="24" y="48" width="372" height="14" fill="#1e293b"/>
+  <circle cx="48" cy="43" r="5.5" fill="#f43f5e"/>
+  <circle cx="67" cy="43" r="5.5" fill="#f59e0b"/>
+  <circle cx="86" cy="43" r="5.5" fill="#10b981"/>
+  <text x="115" y="47" fill="#94a3b8" font-family="Consolas, monospace" font-size="13" font-weight="600">quest_main.cpp — C++17</text>
+
+  <!-- Line numbers -->
+  <g fill="#475569" font-family="Consolas, monospace" font-size="13">
+    <text x="44" y="88">1</text>
+    <text x="44" y="112">2</text>
+    <text x="44" y="136">3</text>
+    <text x="44" y="160">4</text>
+    <text x="44" y="184">5</text>
+    <text x="44" y="208">6</text>
+    <text x="44" y="232">7</text>
+  </g>
+
+  <!-- Code lines -->
+  <g font-family="Consolas, monospace" font-size="13.5">
+    <text x="68" y="88"><tspan fill="#c084fc">#include</tspan> <tspan fill="#34d399">&lt;iostream&gt;</tspan></text>
+    <text x="68" y="112"><tspan fill="#38bdf8">int</tspan> <tspan fill="#f8fafc">xp</tspan> <tspan fill="#94a3b8">=</tspan> <tspan fill="#fbbf24">100</tspan><tspan fill="#94a3b8">;</tspan></text>
+    <text x="68" y="136"><tspan fill="#c084fc">for</tspan> <tspan fill="#94a3b8">(</tspan><tspan fill="#38bdf8">int</tspan> <tspan fill="#f8fafc">lvl</tspan> <tspan fill="#94a3b8">=</tspan> <tspan fill="#fbbf24">1</tspan><tspan fill="#94a3b8">;</tspan> <tspan fill="#f8fafc">lvl</tspan> <tspan fill="#94a3b8">&lt;=</tspan> <tspan fill="#fbbf24">3</tspan><tspan fill="#94a3b8">;</tspan> <tspan fill="#f8fafc">lvl</tspan><tspan fill="#38bdf8">++</tspan><tspan fill="#94a3b8">) {</tspan></text>
+    <text x="86" y="160"><tspan fill="#f8fafc">xp</tspan> <tspan fill="#94a3b8">+=</tspan> <tspan fill="#fbbf24">50</tspan><tspan fill="#94a3b8">;</tspan></text>
+    <text x="68" y="184"><tspan fill="#94a3b8">}</tspan></text>
+    <text x="68" y="208"><tspan fill="#38bdf8">std::cout</tspan> <tspan fill="#94a3b8">&lt;&lt;</tspan> <tspan fill="#34d399">"XP: "</tspan> <tspan fill="#94a3b8">&lt;&lt;</tspan> <tspan fill="#f8fafc">xp</tspan><tspan fill="#94a3b8">;</tspan></text>
+    <text x="68" y="232"><tspan fill="#c084fc">return</tspan> <tspan fill="#fbbf24">0</tspan><tspan fill="#94a3b8">;</tspan></text>
+  </g>
+
+  <!-- Floating XP Badge -->
+  <g transform="translate(238, 194)">
+    <rect x="0" y="0" width="166" height="92" rx="16" fill="#0f172a" stroke="url(#glowEmerald)" stroke-width="2.5"/>
+    <circle cx="34" cy="46" r="18" fill="url(#glowEmerald)" opacity="0.2"/>
+    <path d="M27 46l5 5 10-11" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="62" y="38" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">ВЫВОД ПРОГРАММЫ</text>
+    <text x="62" y="61" fill="#f8fafc" font-family="Consolas, monospace" font-size="16" font-weight="700">XP: 250</text>
+    <text x="62" y="79" fill="#34d399" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">+10 XP · Уровень UP!</text>
+  </g>
+
+  <!-- Floating Level Nodes -->
+  <g transform="translate(36, 272)">
+    <rect x="0" y="0" width="184" height="32" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="20" cy="16" r="7" fill="#10b981"/>
+    <circle cx="52" cy="16" r="7" fill="#38bdf8"/>
+    <circle cx="84" cy="16" r="7" fill="#6366f1"/>
+    <line x1="27" y1="16" x2="45" y2="16" stroke="#38bdf8" stroke-width="2"/>
+    <line x1="59" y1="16" x2="77" y2="16" stroke="#6366f1" stroke-width="2"/>
+    <text x="102" y="20.5" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">C++ Quest</text>
+  </g>
+</svg>
