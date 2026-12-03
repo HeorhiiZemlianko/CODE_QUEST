@@ -1,0 +1,120 @@
+/* ==========================================================================
+   C++ CODE QUEST — Адаптивность для планшетов и смартфонов
+   ========================================================================== */
+
+@media (max-width: 1020px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .primary-nav {
+    display: none;
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    background: rgba(11, 17, 32, 0.98);
+    border-block-end: 1px solid var(--border-strong);
+    padding: 0.85rem 1rem 1.1rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .primary-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+  }
+
+  .nav-link {
+    padding: 0.65rem 0.85rem;
+  }
+
+  .nav-link[aria-current="page"]::after {
+    inset-block: 6px;
+    inset-inline: 0 auto;
+    border-block-end: 0;
+    border-inline-start: 3px solid var(--accent-cyan);
+  }
+
+  .hero-card {
+    grid-template-columns: 1fr;
+    padding: 1.55rem;
+    gap: 1.5rem;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .header-hud {
+    gap: 0.3rem;
+  }
+
+  .hud-pill {
+    padding: 0.28rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .main-content {
+    padding-block: 1.15rem 2.5rem;
+  }
+
+  .hero-card {
+    padding: 1.2rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    inline-size: 100%;
+  }
+
+  .question-card,
+  .summary-card {
+    padding: 1.1rem;
+  }
+
+  .question-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .question-actions-left,
+  .question-actions-right {
+    justify-content: space-between;
+  }
+
+  .question-actions-right .btn {
+    flex: 1 1 auto;
+  }
+
+  .order-item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.45rem;
+    padding: 0.58rem;
+  }
+
+  .order-pos {
+    display: none;
+  }
+
+  .toast-region {
+    inset-inline: 0.75rem;
+    inline-size: auto;
+  }
+}
